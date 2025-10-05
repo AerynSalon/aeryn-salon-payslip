@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AerynSalon • Payslip Generator (Offline)</title>
+  <meta name="description" content="Generator Slip Gaji AerynSalon - 100% offline, siap GitHub Pages." />
+  <link rel="icon" href="./assets/favicon.png" />
+  <link rel="stylesheet" href="./assets/style.css" />
+  <link rel="manifest" href="./manifest.webmanifest">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="./assets/logo.svg" alt="AerynSalon Logo" class="logo"/>
+      <div class="titles">
+        <h1>AerynSalon</h1>
+        <p class="subtitle">Payslip Generator — Offline</p>
+      </div>
+    </div>
+    <button id="btnExportJSON" class="btn ghost">Ekspor JSON</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Data Karyawan & Periode</h2>
+      <div class="grid">
+        <label>Nama Karyawan
+          <input id="empName" type="text" placeholder="Nama lengkap" />
+        </label>
+        <label>Posisi/Jabatan
+          <input id="empRole" type="text" placeholder="Stylist / Admin / etc." />
+        </label>
+        <label>Periode (Bulan)
+          <input id="period" type="month" />
+        </label>
+        <label>ID/NIK
+          <input id="empId" type="text" placeholder="Opsional" />
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Komponen Gaji</h2>
+      <div class="grid">
+        <label>Gaji Pokok (Rp)
+          <input id="base" type="number" min="0" step="1000" value="0"/>
+        </label>
+        <label>Tunjangan (Rp)
+          <input id="allowance" type="number" min="0" step="1000" value="0"/>
+        </label>
+        <label>Lembur (Rp)
+          <input id="overtime" type="number" min="0" step="1000" value="0"/>
+        </label>
+        <label>Bonus (Rp)
+          <input id="bonus" type="number" min="0" step="1000" value="0"/>
+        </label>
+        <label>Potongan (Rp)
+          <input id="deduction" type="number" min="0" step="1000" value="0"/>
+        </label>
+        <label>Catatan
+          <input id="notes" type="text" placeholder="Opsional (mis. target, penalti, dsb.)"/>
+        </label>
+      </div>
+    </section>
+
+    <section class="card actions">
+      <div class="left">
+        <button id="btnCalculate" class="btn primary">Hitung & Tampilkan Slip</button>
+        <label class="file-label">
+          <input id="fileImport" type="file" accept="application/json" hidden>
+          <span class="btn">Impor JSON</span>
+        </label>
+      </div>
+      <div class="right">
+        <button id="btnPrint" class="btn">Cetak / Simpan PDF</button>
+        <button id="btnReset" class="btn ghost">Reset</button>
+      </div>
+    </section>
+
+    <section class="preview card" id="preview" aria-live="polite">
+      <div class="payslip">
+        <div class="payslip-head">
+          <img src="./assets/logo.svg" alt="" />
+          <div>
+            <h3>AerynSalon</h3>
+            <p>Jalan Limo Raya, Depok • 0813 1680 1311</p>
+          </div>
+        </div>
+        <div class="divider"></div>
+
+        <div class="row">
+          <div>
+            <p><strong>Nama</strong>: <span data-bind="empName">—</span></p>
+            <p><strong>Jabatan</strong>: <span data-bind="empRole">—</span></p>
+            <p><strong>ID/NIK</strong>: <span data-bind="empId">—</span></p>
+          </div>
+          <div class="align-right">
+            <p><strong>Periode</strong>: <span data-bind="periodText">—</span></p>
+            <p><strong>Tanggal Cetak</strong>: <span data-bind="printDate">—</span></p>
+          </div>
+        </div>
+
+        <table class="payslip-table">
+          <thead>
+            <tr><th>Komponen</th><th class="align-right">Nominal (Rp)</th></tr>
+          </thead>
+          <tbody id="tbodyComponents"></tbody>
+          <tfoot>
+            <tr><td><strong>Total Pemasukan</strong></td><td class="align-right" data-bind="incomeTotal">0</td></tr>
+            <tr><td><strong>Total Potongan</strong></td><td class="align-right" data-bind="deductionTotal">0</td></tr>
+            <tr class="grand"><td><strong>Gaji Bersih (Take Home Pay)</strong></td><td class="align-right" data-bind="netPay">0</td></tr>
+          </tfoot>
+        </table>
+
+        <div class="notes" data-bind="notes">Catatan: —</div>
+
+        <div class="sign">
+          <div>
+            <p>Penerima</p>
+            <div class="sign-line"></div>
+            <p class="muted" data-bind="empName">—</p>
+          </div>
+          <div>
+            <p>Manajer</p>
+            <div class="sign-line"></div>
+            <p class="muted">Aeryn</p>
+          </div>
+        </div>
+      </div>
+      <p class="helper muted">Tip: Klik “Cetak / Simpan PDF” untuk mengunduh slip.</p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>© <span id="year"></span> AerynSalon • Dibuat untuk GitHub Pages • v2</p>
+  </footer>
+
+  <script src="./assets/app.js"></script>
+</body>
+</html>
