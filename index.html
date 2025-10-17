@@ -3,137 +3,203 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AerynSalon • Payslip Generator (Offline)</title>
-  <meta name="description" content="Generator Slip Gaji AerynSalon - 100% offline, siap GitHub Pages." />
+  <title>Slip Gaji • Generator Offline</title>
+  <meta name="description" content="Aplikasi slip gaji modern yang dapat digunakan secara offline untuk menghitung take home pay, menyimpan, dan mencetak PDF." />
   <link rel="icon" href="./assets/favicon.png" />
   <link rel="stylesheet" href="./assets/style.css" />
-  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="manifest" href="./manifest.webmanifest" />
 </head>
 <body>
-  <header class="app-header">
-    <div class="brand">
-      <img src="./assets/logo.svg" alt="AerynSalon Logo" class="logo"/>
-      <div class="titles">
-        <h1>AerynSalon</h1>
-        <p class="subtitle">Payslip Generator — Offline</p>
+  <header class="topbar">
+    <div class="branding">
+      <div class="mark" aria-hidden="true">SG</div>
+      <div>
+        <h1>Slip Gaji</h1>
+        <p>Generator slip gaji offline & siap cetak</p>
       </div>
     </div>
-    <button id="btnExportJSON" class="btn ghost">Ekspor JSON</button>
+    <div class="topbar-actions">
+      <button id="btnExport" class="btn ghost" type="button">Ekspor JSON</button>
+      <label class="file-btn">
+        <input id="inputImport" type="file" accept="application/json" hidden />
+        <span class="btn" role="button" tabindex="0">Impor JSON</span>
+      </label>
+    </div>
   </header>
 
-  <main class="container">
-    <section class="card">
-      <h2>Data Karyawan & Periode</h2>
-      <div class="grid">
-        <label>Nama Karyawan
-          <input id="empName" type="text" placeholder="Nama lengkap" />
-        </label>
-        <label>Posisi/Jabatan
-          <input id="empRole" type="text" placeholder="Stylist / Admin / etc." />
-        </label>
-        <label>Periode (Bulan)
-          <input id="period" type="month" />
-        </label>
-        <label>ID/NIK
-          <input id="empId" type="text" placeholder="Opsional" />
-        </label>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Komponen Gaji</h2>
-      <div class="grid">
-        <label>Gaji Pokok (Rp)
-          <input id="base" type="number" min="0" step="1000" value="0"/>
-        </label>
-        <label>Tunjangan (Rp)
-          <input id="allowance" type="number" min="0" step="1000" value="0"/>
-        </label>
-        <label>Lembur (Rp)
-          <input id="overtime" type="number" min="0" step="1000" value="0"/>
-        </label>
-        <label>Bonus (Rp)
-          <input id="bonus" type="number" min="0" step="1000" value="0"/>
-        </label>
-        <label>Potongan (Rp)
-          <input id="deduction" type="number" min="0" step="1000" value="0"/>
-        </label>
-        <label>Catatan
-          <input id="notes" type="text" placeholder="Opsional (mis. target, penalti, dsb.)"/>
-        </label>
-      </div>
-    </section>
-
-    <section class="card actions">
-      <div class="left">
-        <button id="btnCalculate" class="btn primary">Hitung & Tampilkan Slip</button>
-        <label class="file-label">
-          <input id="fileImport" type="file" accept="application/json" hidden>
-          <span class="btn">Impor JSON</span>
-        </label>
-      </div>
-      <div class="right">
-        <button id="btnPrint" class="btn">Cetak / Simpan PDF</button>
-        <button id="btnReset" class="btn ghost">Reset</button>
-      </div>
-    </section>
-
-    <section class="preview card" id="preview" aria-live="polite">
-      <div class="payslip">
-        <div class="payslip-head">
-          <img src="./assets/logo.svg" alt="" />
-          <div>
-            <h3>AerynSalon</h3>
-            <p>Jalan Limo Raya, Depok • 0813 1680 1311</p>
-          </div>
+  <main class="content-grid">
+    <div class="forms">
+      <section class="card stack">
+        <h2>Informasi Perusahaan</h2>
+        <div class="grid">
+          <label>Nama Perusahaan
+            <input id="companyName" data-sync type="text" placeholder="Contoh: PT Maju Jaya" autocomplete="organization" />
+          </label>
+          <label>Nomor Kontak / Email
+            <input id="companyContact" data-sync type="text" placeholder="Contoh: 021-123456 / hr@contoh.co" autocomplete="email" />
+          </label>
+          <label class="full">Alamat Perusahaan
+            <textarea id="companyAddress" data-sync rows="2" placeholder="Contoh: Jl. Sudirman No. 10, Jakarta" spellcheck="false"></textarea>
+          </label>
         </div>
-        <div class="divider"></div>
+      </section>
 
-        <div class="row">
-          <div>
-            <p><strong>Nama</strong>: <span data-bind="empName">—</span></p>
-            <p><strong>Jabatan</strong>: <span data-bind="empRole">—</span></p>
-            <p><strong>ID/NIK</strong>: <span data-bind="empId">—</span></p>
-          </div>
-          <div class="align-right">
-            <p><strong>Periode</strong>: <span data-bind="periodText">—</span></p>
-            <p><strong>Tanggal Cetak</strong>: <span data-bind="printDate">—</span></p>
-          </div>
+      <section class="card stack">
+        <h2>Informasi Karyawan</h2>
+        <div class="grid">
+          <label>Nama Karyawan
+            <input id="employeeName" data-sync type="text" placeholder="Nama lengkap" autocomplete="name" />
+          </label>
+          <label>NIK / ID Karyawan
+            <input id="employeeId" data-sync type="text" placeholder="Contoh: 1234567890" autocomplete="off" />
+          </label>
+          <label>Jabatan / Posisi
+            <input id="employeeRole" data-sync type="text" placeholder="Contoh: Supervisor" autocomplete="organization-title" />
+          </label>
+          <label>Departemen / Divisi
+            <input id="department" data-sync type="text" placeholder="Contoh: Operasional" autocomplete="off" />
+          </label>
+          <label>Bank
+            <input id="bankName" data-sync type="text" placeholder="Contoh: BCA" autocomplete="off" />
+          </label>
+          <label>No. Rekening
+            <input id="accountNumber" data-sync type="text" placeholder="Contoh: 0123456789" autocomplete="off" />
+          </label>
+        </div>
+      </section>
+
+      <section class="card stack">
+        <h2>Komponen Gaji</h2>
+        <div class="grid">
+          <label>Periode Gaji
+            <input id="period" data-sync type="month" />
+          </label>
+          <label>Tanggal Pembayaran
+            <input id="paymentDate" data-sync type="date" />
+          </label>
+          <label>Gaji Pokok (Rp)
+            <input id="baseSalary" data-sync type="number" inputmode="decimal" min="0" step="1000" placeholder="0" />
+          </label>
+          <label class="full">Catatan
+            <textarea id="notes" data-sync rows="3" placeholder="Opsional: keterangan tambahan slip" spellcheck="true"></textarea>
+          </label>
         </div>
 
-        <table class="payslip-table">
-          <thead>
-            <tr><th>Komponen</th><th class="align-right">Nominal (Rp)</th></tr>
-          </thead>
-          <tbody id="tbodyComponents"></tbody>
-          <tfoot>
-            <tr><td><strong>Total Pemasukan</strong></td><td class="align-right" data-bind="incomeTotal">0</td></tr>
-            <tr><td><strong>Total Potongan</strong></td><td class="align-right" data-bind="deductionTotal">0</td></tr>
-            <tr class="grand"><td><strong>Gaji Bersih (Take Home Pay)</strong></td><td class="align-right" data-bind="netPay">0</td></tr>
-          </tfoot>
-        </table>
+        <div class="component-section">
+          <div class="component-header">
+            <h3>Pemasukan Tambahan</h3>
+            <button id="btnAddIncome" class="btn link" type="button">+ Tambah baris</button>
+          </div>
+          <div id="incomeList" class="component-list" aria-live="polite"></div>
+        </div>
 
-        <div class="notes" data-bind="notes">Catatan: —</div>
+        <div class="component-section">
+          <div class="component-header">
+            <h3>Potongan</h3>
+            <button id="btnAddDeduction" class="btn link" type="button">+ Tambah baris</button>
+          </div>
+          <div id="deductionList" class="component-list" aria-live="polite"></div>
+        </div>
 
-        <div class="sign">
+        <div class="form-actions">
+          <button id="btnPreview" class="btn primary" type="button">Hitung Slip</button>
+          <div class="actions-right">
+            <button id="btnPrint" class="btn" type="button">Cetak / Simpan PDF</button>
+            <button id="btnReset" class="btn ghost" type="button">Reset</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="card preview-card" id="preview" aria-live="polite">
+      <div class="slip">
+        <div class="slip-header">
+          <div>
+            <h3 data-bind="companyName">Nama Perusahaan</h3>
+            <p data-bind="companyAddress">Alamat perusahaan</p>
+            <p data-bind="companyContact">Kontak perusahaan</p>
+          </div>
+          <div class="slip-meta">
+            <p><span>Periode</span><strong data-bind="periodLabel">—</strong></p>
+            <p><span>Tanggal Pembayaran</span><strong data-bind="paymentDate">—</strong></p>
+            <p><span>Dibuat</span><strong data-bind="generatedAt">—</strong></p>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div>
+            <p class="label">Nama Karyawan</p>
+            <p class="value" data-bind="employeeName">—</p>
+            <p class="label">NIK / ID</p>
+            <p class="value" data-bind="employeeId">—</p>
+          </div>
+          <div>
+            <p class="label">Jabatan</p>
+            <p class="value" data-bind="employeeRole">—</p>
+            <p class="label">Departemen</p>
+            <p class="value" data-bind="department">—</p>
+          </div>
+          <div>
+            <p class="label">Bank</p>
+            <p class="value" data-bind="bankName">—</p>
+            <p class="label">No. Rekening</p>
+            <p class="value" data-bind="accountNumber">—</p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <div>
+            <h4>Pemasukan</h4>
+            <table class="slip-table">
+              <thead>
+                <tr><th>Komponen</th><th class="align-right">Nominal</th></tr>
+              </thead>
+              <tbody id="previewIncome"></tbody>
+              <tfoot>
+                <tr><td>Total Pemasukan</td><td class="align-right" data-bind="incomeTotal">Rp0</td></tr>
+              </tfoot>
+            </table>
+          </div>
+          <div>
+            <h4>Potongan</h4>
+            <table class="slip-table">
+              <thead>
+                <tr><th>Komponen</th><th class="align-right">Nominal</th></tr>
+              </thead>
+              <tbody id="previewDeduction"></tbody>
+              <tfoot>
+                <tr><td>Total Potongan</td><td class="align-right" data-bind="deductionTotal">Rp0</td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="netpay">
+          <p>Gaji Bersih (Take Home Pay)</p>
+          <strong data-bind="netPay">Rp0</strong>
+        </div>
+
+        <p class="notes" data-bind="notes">Catatan: —</p>
+
+        <div class="signature">
           <div>
             <p>Penerima</p>
             <div class="sign-line"></div>
-            <p class="muted" data-bind="empName">—</p>
+            <p class="muted" data-bind="employeeName">—</p>
           </div>
           <div>
-            <p>Manajer</p>
+            <p>Disetujui</p>
             <div class="sign-line"></div>
-            <p class="muted">Aeryn</p>
+            <p class="muted" data-bind="companyName">—</p>
           </div>
         </div>
       </div>
-      <p class="helper muted">Tip: Klik “Cetak / Simpan PDF” untuk mengunduh slip.</p>
-    </section>
+      <p class="helper">Gunakan tombol "Cetak / Simpan PDF" untuk mencetak slip gaji.</p>
+    </aside>
   </main>
 
-  <footer class="app-footer">
-    <p>© <span id="year"></span> AerynSalon • Dibuat untuk GitHub Pages • v2</p>
+  <footer class="footer">
+    <p>© <span id="year"></span> Slip Gaji Generator • Dapat digunakan tanpa koneksi internet</p>
   </footer>
 
   <script src="./assets/app.js"></script>

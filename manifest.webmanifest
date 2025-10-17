@@ -1,10 +1,10 @@
 {
-  "name": "AerynSalon Payslip Generator (Offline)",
-  "short_name": "Payslip",
+  "name": "Slip Gaji Generator (Offline)",
+  "short_name": "Slip Gaji",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0b0b10",
-  "theme_color": "#7c3aed",
+  "background_color": "#020617",
+  "theme_color": "#0ea5e9",
   "icons": [
     {
       "src": "./assets/favicon.png",

@@ -1,0 +1,26 @@
+# Dependensi dan cache node
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Berkas build / distribusi
+build/
+dist/
+.temp/
+.tmp/
+coverage/
+
+# Konfigurasi editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Sistem operasi
+.DS_Store
+Thumbs.db
