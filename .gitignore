@@ -1,0 +1,17 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.log
+
+# Build/Cache (not used but safe)
+dist/
+.cache/
+.tmp/
+
+# Env
+.env
+.env.*

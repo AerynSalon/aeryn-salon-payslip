@@ -1,0 +1,112 @@
+/* Aeryn Salon - Marketing Landing Styles */
+:root{
+  --bg:#f8f8f8;
+  --text:#111111;
+  --muted:#555;
+  --card:#ffffff;
+  --border:#e5e5ea;
+  --accent:#e91e63;
+  --accent-600:#d81b60;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color:var(--text);
+  background:var(--bg);
+}
+img{max-width:100%; display:block}
+
+.container{max-width:1080px; margin:0 auto; padding:0 16px}
+.header{
+  position:sticky; top:0; z-index:40;
+  background:rgba(255,255,255,.85);
+  backdrop-filter:saturate(140%) blur(8px);
+  border-bottom:1px solid var(--border);
+}
+.header-inner{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0}
+.brand{display:flex; align-items:center; gap:10px}
+.brand .logo{width:40px; height:40px}
+.brand .name{font-weight:800; letter-spacing:.3px}
+.nav{display:flex; align-items:center; gap:12px}
+.nav a{color:var(--text); text-decoration:none; padding:8px 10px; border-radius:8px}
+.nav a:hover{background:#f1f1f4}
+.cta{display:flex; align-items:center; gap:10px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; font-weight:700; cursor:pointer; border-radius:999px; border:1px solid var(--border); padding:10px 16px; background:#fff; color:var(--text)}
+.btn.primary{background:var(--accent); color:white; border-color:transparent}
+.btn.primary:hover{background:var(--accent-600)}
+.btn.ghost{background:transparent}
+.btn.inline{padding:8px 12px}
+.btn:focus{outline:2px solid color-mix(in oklab, var(--accent) 30%, white); outline-offset:2px}
+
+.hero{padding:48px 0 28px; background:linear-gradient(180deg, #fff 0%, #fafafa 100%)}
+.hero-inner{display:grid; gap:16px; align-items:center}
+.hero h1{font-size:40px; line-height:1.05; margin:0}
+.hero p{font-size:16px; color:var(--muted); margin:8px 0 0}
+.hero-ctas{display:flex; flex-wrap:wrap; gap:12px; margin-top:14px}
+.rating{display:flex; align-items:center; gap:8px; color:#9a8700; font-weight:700; margin-top:8px}
+.rating .stars{font-size:20px}
+
+.section{padding:36px 0}
+.section h2{margin:0 0 14px; font-size:24px}
+.section p.small{color:var(--muted); margin-top:0}
+
+.services{
+  overflow:hidden;
+}
+.services-cards{
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:85%;
+  gap:14px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  padding-bottom:8px;
+}
+.service-card{
+  scroll-snap-align:start;
+  background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px;
+  box-shadow:0 10px 24px rgba(0,0,0,.06);
+  display:flex; flex-direction:column; gap:8px;
+}
+.service-card .icon{width:40px; height:40px; border-radius:12px; background:rgba(233,30,99,.08); display:inline-flex; align-items:center; justify-content:center; font-size:20px}
+.service-card h3{margin:6px 0 0; font-size:18px}
+.service-card p{margin:4px 0 0; color:var(--muted)}
+.service-card:hover{transform:translateY(-2px); box-shadow:0 12px 28px rgba(0,0,0,.08)}
+
+.location .contact-list{display:grid; gap:8px}
+.contact-list a{color:var(--accent); text-decoration:none}
+.contact-list a:hover{text-decoration:underline}
+.info{color:var(--muted)}
+
+.hours-table{width:100%; border-collapse:separate; border-spacing:0; margin-top:8px}
+.hours-table th,.hours-table td{padding:10px 0; border-bottom:1px solid var(--border); text-align:left}
+.hours-note{font-size:12px; color:var(--muted); margin-top:8px}
+
+.footer{border-top:1px solid var(--border); padding:18px 0; color:var(--muted)}
+.footer small{display:block; text-align:center}
+
+/* Sticky mobile CTA */
+.sticky-cta{position:fixed; left:0; right:0; bottom:12px; z-index:50; pointer-events:none}
+.sticky-cta .inner{pointer-events:auto; max-width:1080px; margin:0 auto; padding:0 16px}
+.sticky-cta .bar{display:flex; gap:10px; background:rgba(255,255,255,.96); backdrop-filter:blur(8px); border:1px solid var(--border); border-radius:999px; padding:10px; box-shadow:0 10px 30px rgba(0,0,0,.10)}
+.sticky-cta .bar .text{flex:1; display:flex; align-items:center; gap:8px}
+.sticky-cta .bar .text strong{font-weight:700}
+.sticky-cta .bar .actions{display:flex; gap:10px}
+.sticky-cta.hidden{opacity:0; transform: translateY(12px)}
+
+.hide-on-desktop{display:block}
+@media(min-width:768px){
+  .hero{padding:72px 0 40px}
+  .hero-inner{grid-template-columns: 1.2fr .8fr}
+  .services-cards{grid-auto-flow:row; grid-auto-columns:unset; grid-template-columns:repeat(3, 1fr); overflow:visible}
+  .sticky-cta{display:none}
+}
+
+/* Utilities */
+.muted{color:var(--muted)}
+.center{text-align:center}
+.space{height:8px}
